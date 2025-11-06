@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demostración del Máximo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #7b2ff7, #f107a3);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    h1 {
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+      margin-bottom: 1rem;
+      font-size: 2.2rem;
+    }
+
+    main {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 0.6rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+
+    input {
+      background: #fff;
+      color: #333;
+    }
+
+    button {
+      background: #00ffcc;
+      color: #222;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background: #00cfa5;
+      transform: scale(1.03);
+    }
+
+    #resultado {
+      margin-top: 1.5rem;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 1rem;
+      border-radius: 0.8rem;
+      min-height: 50px;
+      text-align: center;
+      font-size: 1.2rem;
+    }
+
+    .pasos {
+      margin-top: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+    }
+
+    .barra {
+      height: 12px;
+      background: #00ffcc;
+      margin-top: 8px;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Encuentra el Número Máximo 🔢</h1>
+  <main>
+    <label for="numeros">Ingresá números separados por comas:</label>
+    <input id="numeros" type="text" placeholder="Ejemplo: 5, 8, 3, 12, 7">
+    <button id="calcular">Calcular Máximo</button>
+
+    <div id="resultado">Esperando tus números...</div>
+    <div class="pasos" id="pasos"></div>
+  </main>
+
+  <script>
+    const input = document.getElementById("numeros");
+    const resultado = document.getElementById("resultado");
+    const pasos = document.getElementById("pasos");
+    const boton = document.getElementById("calcular");
+
+    boton.addEventListener("click", () => {
+      const texto = input.value.trim();
+
+      if (!texto) {
+        resultado.textContent = "⚠️ Por favor ingresá al menos un número.";
+        pasos.innerHTML = "";
+        return;
+      }
+
+      // Convertimos el texto en números
+      const lista = texto.split(",").map(n => Number(n.trim())).filter(n => !isNaN(n));
+
+      if (lista.length === 0) {
+        resultado.textContent = "❌ No se ingresaron números válidos.";
+        pasos.innerHTML = "";
+        return;
+      }
+
+      pasos.innerHTML = "";
+      let max = lista[0];
+      let pasoHTML = `<b>Comparaciones:</b><br>`;
+
+      lista.forEach((num, i) => {
+        pasoHTML += `🔹 Número ${i + 1}: ${num} `;
+        if (num > max) {
+          pasoHTML += `➡️ es mayor que ${max}, nuevo máximo.<br>`;
+          max = num;
+        } else {
+          pasoHTML += `no supera el máximo actual (${max}).<br>`;
+        }
+      });
+
+      resultado.innerHTML = `✅ El número máximo es: <b>${max}</b>`;
+      pasos.innerHTML = pasoHTML;
+
+      // Animación de barras
+      pasos.innerHTML += `<br><b>Visualización:</b><br>`;
+      lista.forEach(num => {
+        const barra = document.createElement("div");
+        barra.className = "barra";
+        barra.style.width = `${(num / max) * 100}%`;
+        barra.style.background = num === max ? "#ffeb3b" : "#00ffcc";
+        barra.title = num;
+        pasos.appendChild(barra);
+      });
+    });
+  </script>
+
+</body>
+</html>

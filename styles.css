@@ -1,0 +1,136 @@
+/* === CONFIGURACIÓN GENERAL === */
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #e6f7ff;
+  padding: 1rem;
+}
+
+/* === TITULO === */
+h1 {
+  font-size: 2.5rem;
+  color: #00ffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+main {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  border-radius: 1rem;
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.15);
+  transition: all 0.3s ease;
+}
+
+main:hover {
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+  transform: scale(1.01);
+}
+
+/* === INPUT Y BOTÓN === */
+label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+input:focus {
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+button {
+  width: 100%;
+  padding: 0.9rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #00ffff, #00bcd4);
+  color: #0f2027;
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #00e6b8, #00ffff);
+  transform: scale(1.05);
+}
+
+/* === RESULTADOS === */
+#resultado {
+  margin-top: 1.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 1rem;
+  border-radius: 0.8rem;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+/* === PASOS === */
+.pasos {
+  margin-top: 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  line-height: 1.4;
+}
+
+/* === BARRAS DE VISUALIZACIÓN === */
+.barra {
+  height: 14px;
+  background: #00ffff;
+  margin-top: 6px;
+  border-radius: 10px;
+  transition: width 0.5s ease, background 0.3s ease;
+}
+
+.barra:hover {
+  background: #ffeb3b;
+}
+
+/* === SCROLL PERSONALIZADO === */
+.pasos::-webkit-scrollbar {
+  width: 8px;
+}
+
+.pasos::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 255, 255, 0.4);
+  border-radius: 10px;
+}
